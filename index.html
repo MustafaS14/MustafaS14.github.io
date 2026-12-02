@@ -100,6 +100,14 @@ tr:last-child td{border-bottom:0}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 footer a{font-weight:600}
 
+
+.picker{margin-top:32px}
+.picker .cap{font:500 12px var(--font-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+.picker .opts{display:flex;flex-wrap:wrap;gap:8px}
+.picker button{font:500 14px var(--font-body);padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.picker button:hover{border-color:var(--accent)}
+.picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.proj[hidden]{display:none}
 @media (max-width:720px){
   .proj{grid-template-columns:1fr;gap:12px}
   nav ul{display:none}
@@ -131,6 +139,16 @@ footer a{font-weight:600}
       <a class="btn primary" href="#projects">See projects</a>
       <a class="btn" href="https://github.com/MustafaS14">GitHub profile</a>
     </div>
+    <div class="picker" role="group" aria-label="Choose a project to view">
+      <div class="cap">Select a project</div>
+      <div class="opts">
+        <button type="button" data-pick="all" aria-pressed="true">All projects</button>
+        <button type="button" data-pick="soc" aria-pressed="false">SOC Automation Bot</button>
+        <button type="button" data-pick="hids" aria-pressed="false">Host IDS</button>
+        <button type="button" data-pick="sentinel" aria-pressed="false">Sentinel detections</button>
+        <button type="button" data-pick="network" aria-pressed="false">Network design</button>
+      </div>
+    </div>
     <div class="facts" aria-label="At a glance">
       <div><b>4</b><span>security projects, all public on GitHub</span></div>
       <div><b>5</b><span>BeCode missions completed (Sentinel, KQL, CTF)</span></div>
@@ -145,7 +163,7 @@ footer a{font-weight:600}
     <h2>Projects</h2>
     <p class="lede">Each project below links to its source code and documentation.</p>
 
-    <article class="proj">
+    <article class="proj" data-proj="soc">
       <div class="rail">
         <span class="label">Featured</span>
         <p>Python<br>Microsoft Sentinel<br>Defender for Endpoint</p>
@@ -183,7 +201,7 @@ footer a{font-weight:600}
       </div>
     </article>
 
-    <article class="proj">
+    <article class="proj" data-proj="hids">
       <div class="rail">
         <span class="label">Host defence</span>
         <p>Bash<br>auditd · cron<br>Elastic / Kibana</p>
@@ -204,7 +222,7 @@ footer a{font-weight:600}
       </div>
     </article>
 
-    <article class="proj" id="detections">
+    <article class="proj" data-proj="sentinel" id="detections">
       <div class="rail">
         <span class="label">Detection engineering</span>
         <p>Microsoft Sentinel<br>KQL · Active Directory</p>
@@ -229,7 +247,7 @@ footer a{font-weight:600}
       </div>
     </article>
 
-    <article class="proj">
+    <article class="proj" data-proj="network">
       <div class="rail">
         <span class="label">Network security</span>
         <p>Cisco Packet Tracer<br>VLANs · ACLs</p>
@@ -271,5 +289,20 @@ footer a{font-weight:600}
   </div>
 </footer>
 
+<script>
+(function(){
+  var btns=document.querySelectorAll('[data-pick]');
+  var projs=document.querySelectorAll('[data-proj]');
+  function pick(id,scroll){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===id?'true':'false')});
+    projs.forEach(function(p){p.hidden=(id!=='all'&&p.dataset.proj!==id)});
+    if(scroll){document.getElementById('projects').scrollIntoView({behavior:'smooth'})}
+    try{history.replaceState(null,'',id==='all'?location.pathname:'#'+id)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.pick,true)})});
+  var h=location.hash.slice(1);
+  if(['soc','hids','sentinel','network'].indexOf(h)>-1){pick(h,false)}
+})();
+</script>
 </body>
 </html>
