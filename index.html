@@ -416,6 +416,7 @@ ul.bg p{margin:2px 0 0;color:var(--muted);font-size:15px}
   function apply(l){
     var d=DICT[l]; lang=l;
     document.documentElement.lang=l;
+    document.querySelectorAll('a[href^="Mustafa_Syed_CV"]').forEach(function(a){a.setAttribute('href',l==='en'?'Mustafa_Syed_CV.pdf':'Mustafa_Syed_CV_'+l.toUpperCase()+'.pdf')});
     document.querySelectorAll('[data-i18n]').forEach(function(e){var v=d[e.dataset.i18n]; if(v!==undefined)e.textContent=v});
     document.querySelectorAll('[data-i18n-html]').forEach(function(e){var v=d[e.dataset.i18nHtml]; if(v!==undefined)e.innerHTML=v});
     document.querySelectorAll('[data-i18n-alt]').forEach(function(e){var v=d[e.dataset.i18nAlt]; if(v!==undefined)e.setAttribute('alt',v)});
