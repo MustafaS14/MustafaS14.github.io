@@ -101,13 +101,18 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 footer a{font-weight:600}
 
 
-.picker{margin-top:32px}
-.picker .cap{font:500 12px var(--font-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
-.picker .opts{display:flex;flex-wrap:wrap;gap:8px}
-.picker button{font:500 14px var(--font-body);padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.picker button:hover{border-color:var(--accent)}
-.picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
-.proj[hidden]{display:none}
+.proj[hidden],#menu[hidden],#back[hidden]{display:none}
+
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.menu button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:8px;min-height:170px}
+.menu button:hover{border-color:var(--accent)}
+.menu button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.menu .k{font:500 12px var(--font-mono);color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.menu .t{font:600 20px/1.25 var(--font-body);color:var(--ink)}
+.menu .d{color:var(--muted);font-size:15px}
+.menu .go{margin-top:auto;font:500 13px var(--font-mono);color:var(--accent)}
+#back{all:unset;box-sizing:border-box;cursor:pointer;font:600 15px var(--font-body);color:var(--accent);margin-bottom:8px;display:inline-block;padding:6px 0}
+#back:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:720px){
   .proj{grid-template-columns:1fr;gap:12px}
   nav ul{display:none}
@@ -123,7 +128,7 @@ footer a{font-weight:600}
     <a class="brand" href="#top">mustafa@portfolio:~$</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#detections">Detections</a></li>
+      <li><a href="#sentinel">Detections</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -136,18 +141,8 @@ footer a{font-weight:600}
     <h1>I build tools that help analysts detect and respond faster.</h1>
     <p>Security trainee from the BeCode cybersecurity programme. My work covers Microsoft Sentinel and Defender automation, host intrusion detection in Bash, KQL detections against live Kerberoasting activity, and segmented network design.</p>
     <div class="btns">
-      <a class="btn primary" href="#projects">See projects</a>
+      <a class="btn primary" href="#projects">Browse projects</a>
       <a class="btn" href="https://github.com/MustafaS14">GitHub profile</a>
-    </div>
-    <div class="picker" role="group" aria-label="Choose a project to view">
-      <div class="cap">Select a project</div>
-      <div class="opts">
-        <button type="button" data-pick="all" aria-pressed="true">All projects</button>
-        <button type="button" data-pick="soc" aria-pressed="false">SOC Automation Bot</button>
-        <button type="button" data-pick="hids" aria-pressed="false">Host IDS</button>
-        <button type="button" data-pick="sentinel" aria-pressed="false">Sentinel detections</button>
-        <button type="button" data-pick="network" aria-pressed="false">Network design</button>
-      </div>
     </div>
     <div class="facts" aria-label="At a glance">
       <div><b>4</b><span>security projects, all public on GitHub</span></div>
@@ -161,9 +156,16 @@ footer a{font-weight:600}
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="lede">Each project below links to its source code and documentation.</p>
+    <p class="lede">Pick a project to see how it works, what it uses and where the code is.</p>
+    <div class="menu" id="menu" role="list">
+      <button type="button" role="listitem" data-pick="soc"><span class="k">Featured · Python</span><span class="t">SOC Automation Bot</span><span class="d">Discord ChatOps for Microsoft Sentinel incident triage and Defender device isolation, with RBAC and audit logging.</span><span class="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="hids"><span class="k">Host defence · Bash</span><span class="t">Host Intrusion Detection System</span><span class="d">File integrity checks, auditd watches, tamper-evident logs and Elastic dashboards on Linux.</span><span class="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="sentinel"><span class="k">Detection · KQL</span><span class="t">Sentinel investigations</span><span class="d">Five missions of KQL hunting, including a Kerberoasting detection tested on live activity.</span><span class="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="network"><span class="k">Network · Packet Tracer</span><span class="t">Segmented enterprise network</span><span class="d">VLANs, ACLs, an edge firewall and central services on a collapsed-core design.</span><span class="go">Open project →</span></button>
+    </div>
+    <button type="button" id="back" hidden>← All projects</button>
 
-    <article class="proj" data-proj="soc">
+    <article class="proj" data-proj="soc" hidden>
       <div class="rail">
         <span class="label">Featured</span>
         <p>Python<br>Microsoft Sentinel<br>Defender for Endpoint</p>
@@ -201,7 +203,7 @@ footer a{font-weight:600}
       </div>
     </article>
 
-    <article class="proj" data-proj="hids">
+    <article class="proj" data-proj="hids" hidden>
       <div class="rail">
         <span class="label">Host defence</span>
         <p>Bash<br>auditd · cron<br>Elastic / Kibana</p>
@@ -222,7 +224,7 @@ footer a{font-weight:600}
       </div>
     </article>
 
-    <article class="proj" data-proj="sentinel" id="detections">
+    <article class="proj" data-proj="sentinel" hidden id="detections">
       <div class="rail">
         <span class="label">Detection engineering</span>
         <p>Microsoft Sentinel<br>KQL · Active Directory</p>
@@ -247,7 +249,7 @@ footer a{font-weight:600}
       </div>
     </article>
 
-    <article class="proj" data-proj="network">
+    <article class="proj" data-proj="network" hidden>
       <div class="rail">
         <span class="label">Network security</span>
         <p>Cisco Packet Tracer<br>VLANs · ACLs</p>
@@ -291,17 +293,23 @@ footer a{font-weight:600}
 
 <script>
 (function(){
-  var btns=document.querySelectorAll('[data-pick]');
+  var ids=['soc','hids','sentinel','network'];
+  var menu=document.getElementById('menu'),back=document.getElementById('back');
   var projs=document.querySelectorAll('[data-proj]');
-  function pick(id,scroll){
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===id?'true':'false')});
-    projs.forEach(function(p){p.hidden=(id!=='all'&&p.dataset.proj!==id)});
-    if(scroll){document.getElementById('projects').scrollIntoView({behavior:'smooth'})}
-    try{history.replaceState(null,'',id==='all'?location.pathname:'#'+id)}catch(e){}
+  function show(id){
+    var open=ids.indexOf(id)>-1;
+    menu.hidden=open;back.hidden=!open;
+    projs.forEach(function(p){p.hidden=!(open&&p.dataset.proj===id)});
+    document.getElementById('projects').scrollIntoView();
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.pick,true)})});
+  function route(){show(location.hash.slice(1))}
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click',function(){location.hash=b.dataset.pick});
+  });
+  back.addEventListener('click',function(){location.hash='projects'});
+  window.addEventListener('hashchange',route);
   var h=location.hash.slice(1);
-  if(['soc','hids','sentinel','network'].indexOf(h)>-1){pick(h,false)}
+  if(ids.indexOf(h)>-1){show(h)}
 })();
 </script>
 </body>
