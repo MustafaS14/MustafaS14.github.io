@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustafa S. Security Portfolio</title>
+<meta name="description" content="Junior security analyst portfolio: Microsoft Sentinel automation, host intrusion detection, KQL detections and secure network design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column, projects as dossier-style entries with a left rail of metadata. */
+:root{
+  --bg:#f4f6f8;
+  --surface:#ffffff;
+  --ink:#10202e;
+  --muted:#52606d;
+  --line:#d5dce3;
+  --accent:#1459c7;
+  --accent-soft:#e3edfb;
+  --ok:#17794a;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1620;--surface:#151f2b;--ink:#e6edf3;--muted:#9aa8b6;--line:#26333f;
+    --accent:#6ea8ff;--accent-soft:#16283f;--ok:#5fd39a;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1620;--surface:#151f2b;--ink:#e6edf3;--muted:#9aa8b6;--line:#26333f;
+  --accent:#6ea8ff;--accent-soft:#16283f;--ok:#5fd39a;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+code,.mono{font-family:var(--font-mono);font-size:.88em}
+
+nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;height:56px}
+nav .brand{font:600 15px var(--font-mono);color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px;flex-wrap:wrap}
+nav ul a{color:var(--muted);text-decoration:none}
+nav ul a:hover{color:var(--ink)}
+
+.hero{padding:64px 0 40px}
+.hero .tag{font:500 13px var(--font-mono);color:var(--accent);letter-spacing:.04em}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:700;margin:12px 0 18px;max-width:18ch}
+.hero p{max-width:62ch;color:var(--muted);font-size:19px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.facts div{background:var(--surface);padding:16px 18px}
+.facts b{display:block;font:600 24px var(--font-mono)}
+.facts span{color:var(--muted);font-size:14px}
+
+section{padding:48px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:28px;margin-bottom:6px}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 28px}
+
+.proj{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.rail{font-size:14px;color:var(--muted)}
+.rail .label{font:500 12px var(--font-mono);color:var(--accent);letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:6px}
+.rail p{margin:0 0 14px}
+.proj h3{font-size:24px;margin-bottom:10px}
+.proj p{margin:0 0 14px;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 4px}
+.chips li{font:500 12px var(--font-mono);background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:99px}
+ul.pts{padding-left:20px;margin:0 0 16px;max-width:68ch}
+ul.pts li{margin-bottom:6px}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 18px;font:500 13px var(--font-mono)}
+.flow span{background:var(--surface);border:1px solid var(--line);padding:7px 11px;border-radius:6px}
+.flow i{font-style:normal;color:var(--muted)}
+.flow .key{border-color:var(--accent);color:var(--accent)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);margin-bottom:16px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.tier{font:500 12px var(--font-mono);padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+.done{color:var(--ok);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px}
+.card h3{font-size:16px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.card li{margin-bottom:4px}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer a{font-weight:600}
+
+@media (max-width:720px){
+  .proj{grid-template-columns:1fr;gap:12px}
+  nav ul{display:none}
+  .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">mustafa@portfolio:~$</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#detections">Detections</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="tag">SOC · DETECTION · AUTOMATION</div>
+    <h1>I build tools that help analysts detect and respond faster.</h1>
+    <p>Security trainee from the BeCode cybersecurity programme. My work covers Microsoft Sentinel and Defender automation, host intrusion detection in Bash, KQL detections against live Kerberoasting activity, and segmented network design.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See projects</a>
+      <a class="btn" href="https://github.com/MustafaS14">GitHub profile</a>
+    </div>
+    <div class="facts" aria-label="At a glance">
+      <div><b>4</b><span>security projects, all public on GitHub</span></div>
+      <div><b>5</b><span>BeCode missions completed (Sentinel, KQL, CTF)</span></div>
+      <div><b>3</b><span>RBAC tiers in the SOC bot</span></div>
+      <div><b>89</b><span>commits documenting the Sentinel missions</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Each project below links to its source code and documentation.</p>
+
+    <article class="proj">
+      <div class="rail">
+        <span class="label">Featured</span>
+        <p>Python<br>Microsoft Sentinel<br>Defender for Endpoint</p>
+        <p><a href="https://github.com/MustafaS14/SOC_Automation_Bot">View source</a></p>
+      </div>
+      <div>
+        <h3>SOC Automation Bot and Incident Triage Assistant</h3>
+        <p>A Discord ChatOps bot that lets analysts list, inspect, enrich, contain and close Microsoft Sentinel incidents from a chat channel, without opening the Azure Portal. Every action is checked against role-based access control and written to an audit log.</p>
+
+        <div class="flow" aria-label="Request flow">
+          <span>Analyst</span><i>→</i><span>Slash command</span><i>→</i><span class="key">RBAC + validation</span><i>→</i><span>Sentinel / MDE / Threat intel</span><i>→</i><span class="key">Audit log</span>
+        </div>
+
+        <ul class="pts">
+          <li><b>Triage:</b> list, filter, show, comment on and close incidents through the SecurityInsights REST API.</li>
+          <li><b>Enrichment:</b> IP reputation from AbuseIPDB and VirusTotal queried in parallel. Private IPs are never sent to third parties.</li>
+          <li><b>Containment:</b> isolate or release devices through the Defender for Endpoint API. Each action references an incident and comments on it automatically.</li>
+          <li><b>Safety rails:</b> confirmation buttons only the requester can press, a deny-list for critical hosts such as domain controllers, etag concurrency checks on close, and strict input validation that keeps free text out of OData filters.</li>
+          <li><b>Mock mode:</b> in-memory Sentinel, MDE and threat intel data so the bot can be demonstrated without an Azure tenant.</li>
+          <li><b>Tests:</b> pytest suite using <code>httpx.MockTransport</code>, covering RBAC, injection rejection, query construction and error mapping with no network calls.</li>
+        </ul>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Command</th><th>Tier</th><th>Backend</th></tr></thead>
+            <tbody>
+              <tr><td><code>/incident list</code>, <code>show</code></td><td><span class="tier">READ</span></td><td>Sentinel incidents API</td></tr>
+              <tr><td><code>/enrich &lt;ip&gt;</code></td><td><span class="tier">READ</span></td><td>AbuseIPDB and VirusTotal</td></tr>
+              <tr><td><code>/incident comment</code>, <code>close</code></td><td><span class="tier">TRIAGE</span></td><td>Sentinel comment and update APIs</td></tr>
+              <tr><td><code>/isolate</code>, <code>/unisolate</code></td><td><span class="tier">RESPONSE</span></td><td>MDE isolate action plus incident comment</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="chips"><li>Python</li><li>discord.py</li><li>httpx</li><li>Sentinel</li><li>Defender for Endpoint</li><li>Entra ID</li><li>pytest</li><li>JSON Lines</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="rail">
+        <span class="label">Host defence</span>
+        <p>Bash<br>auditd · cron<br>Elastic / Kibana</p>
+        <p><a href="https://github.com/MustafaS14/HIDS-Project-BeCode">View source</a></p>
+      </div>
+      <div>
+        <h3>Bash-based Host Intrusion Detection System</h3>
+        <p>A lightweight HIDS for Linux that uses only native utilities. It compares the current system against a trusted baseline and reports what changed, when, and whether it looks suspicious. It shows that useful host detection does not need a full SIEM on the monitored machine.</p>
+        <ul class="pts">
+          <li>SHA-256 file integrity monitoring, user and privilege change checks, process and listening-port monitoring, and system health trends.</li>
+          <li><code>auditd</code> watches on reconnaissance commands and on tampering with the HIDS logs.</li>
+          <li>Per-minute cron scans. Email alerts fire only for new findings: at least one HIGH or five MEDIUM alerts.</li>
+          <li>Tamper-evident log: strictly increasing alert IDs plus a hash chain, checked with <code>--verify-log</code>.</li>
+          <li>Alerts shipped to Elastic Cloud Serverless for Kibana dashboards. Exit codes map to severity for scripting.</li>
+          <li>A safe attack simulation script for demonstrating detection end to end.</li>
+        </ul>
+        <ul class="chips"><li>Bash</li><li>auditd</li><li>cron</li><li>sha256sum</li><li>Elastic</li><li>Kibana</li><li>JSONL</li></ul>
+      </div>
+    </article>
+
+    <article class="proj" id="detections">
+      <div class="rail">
+        <span class="label">Detection engineering</span>
+        <p>Microsoft Sentinel<br>KQL · Active Directory</p>
+        <p><a href="https://github.com/MustafaS14/SPE-BeCode">View source</a></p>
+      </div>
+      <div>
+        <h3>Sentinel investigations and detection rules</h3>
+        <p>Mission write-ups from a hands-on Sentinel lab on the hamilton.corp environment. Each one is documented step by step with KQL queries, a detection report and an analytics rule, and submitted against CTF flags.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Mission</th><th>Topic</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Sentinel lab and CTF</td><td>Runbook, KQL queries, intrusion detection report, analytics rule</td></tr>
+              <tr><td>2</td><td>First intrusion</td><td class="done">All five flags accepted</td></tr>
+              <tr><td>3</td><td>Locked out</td><td class="done">Five steps and flags complete</td></tr>
+              <tr><td>4</td><td>Rogue service account</td><td class="done">Nine steps and four flags complete</td></tr>
+              <tr><td>5</td><td>Detection at the source</td><td class="done">Built and tested a Kerberoasting detection, then used it to triage a classmate's live activity</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="chips"><li>KQL</li><li>Microsoft Sentinel</li><li>Azure Monitor Agent</li><li>Data Collection Rules</li><li>Kerberoasting</li><li>Incident response</li></ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="rail">
+        <span class="label">Network security</span>
+        <p>Cisco Packet Tracer<br>VLANs · ACLs</p>
+        <p><a href="https://github.com/MustafaS14/Network-Security-Documentation">View source</a></p>
+      </div>
+      <div>
+        <h3>Segmented enterprise network design</h3>
+        <p>A simulated enterprise network on a collapsed-core star topology. A Layer 3 core switch handles inter-VLAN routing and policy enforcement, with an edge firewall and centralised services.</p>
+        <ul class="pts">
+          <li>VLAN segmentation and subnetting for Production, IT Administration, Management, Support, Study and Server Room departments, plus a dedicated printing VLAN.</li>
+          <li>ACL-based traffic control and edge firewall filtering.</li>
+          <li>Central DHCP, DNS, HTTP and RADIUS services, verified with ping and traceroute.</li>
+          <li>Documentation of the IP plan, VLAN design, ACL rules and design rationale, with device configurations.</li>
+        </ul>
+        <ul class="chips"><li>Packet Tracer</li><li>VLAN</li><li>ACL</li><li>Firewall</li><li>RADIUS</li><li>DHCP / DNS</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lede">Grouped by what the projects above demonstrate.</p>
+    <div class="grid">
+      <div class="card"><h3>Detection and response</h3><ul><li>Microsoft Sentinel incidents and analytics rules</li><li>KQL hunting and detection</li><li>Kerberoasting and rogue service accounts</li><li>Defender for Endpoint device isolation</li></ul></div>
+      <div class="card"><h3>Automation and engineering</h3><ul><li>Python and Bash scripting</li><li>REST APIs, OAuth via Entra ID</li><li>Automated testing with pytest</li><li>Audit logging and secure configuration</li></ul></div>
+      <div class="card"><h3>Host and network security</h3><ul><li>File integrity monitoring, auditd</li><li>VLAN segmentation, ACLs, firewalls</li><li>Elastic and Kibana dashboards</li><li>Linux administration, VirtualBox labs</li></ul></div>
+      <div class="card"><h3>Practice</h3><ul><li>Least privilege and human-in-the-loop design</li><li>Input validation and injection defence</li><li>Clear documentation and flowcharts</li><li>CTF-style investigation write-ups</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="font-size:28px;margin-bottom:10px;color:var(--ink)">Contact</h2>
+    <p>Looking for a junior SOC analyst, detection or security automation role. Source code for everything above is on <a href="https://github.com/MustafaS14">GitHub</a>.</p>
+    <!-- Add your email and LinkedIn link here before publishing. -->
+  </div>
+</footer>
+
+</body>
+</html>
