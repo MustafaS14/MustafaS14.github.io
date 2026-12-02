@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Mustafa Syed</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#fff;--ink:#14202b;--muted:#53616f;--accent:#1f4e79}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8eef4;--muted:#9fb0c0;--accent:#7db4e6}}
+html[data-theme=light]{--bg:#fff;--ink:#14202b;--muted:#53616f;--accent:#1f4e79}
+html[data-theme=dark]{--bg:#0f1720;--ink:#e8eef4;--muted:#9fb0c0;--accent:#7db4e6}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;text-align:center}
+h1{font-size:64px;margin:0;color:var(--accent)}p{color:var(--muted);margin:8px 0 24px}
+a{display:inline-block;background:var(--accent);color:var(--bg);padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body><main>
+<h1>404</h1><p id="m">This page does not exist.</p><a id="b" href="/">Back to the portfolio</a></main>
+<script>
+var T={nl:["Deze pagina bestaat niet.","Terug naar het portfolio","Pagina niet gevonden"],fr:["Cette page n'existe pas.","Retour au portfolio","Page introuvable"]};
+try{var l=localStorage.getItem('lang'),t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);
+if(T[l]){document.documentElement.lang=l;m.textContent=T[l][0];b.textContent=T[l][1];document.title=T[l][2]+' | Mustafa Syed'}}catch(e){}
+</script></body></html>
