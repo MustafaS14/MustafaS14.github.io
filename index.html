@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mustafa Syed Security Portfolio</title>
-<meta name="description" content="Junior security analyst portfolio: Microsoft Sentinel automation, host intrusion detection, KQL detections and secure network design.">
+<meta name="description" content="Junior security analyst portfolio: SOC automation, Splunk and Sentinel detections, host intrusion detection and secure network design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -131,6 +131,14 @@ nav .cta:hover{color:var(--bg);opacity:.9}
   .hero{padding-top:44px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.nav-right{display:flex;gap:14px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:600 13px var(--font-body);background:var(--surface);color:var(--muted);border:0;padding:6px 10px;cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media (max-width:720px){nav .cta{display:none}}
 </style>
 </head>
 <body>
@@ -139,11 +147,17 @@ nav .cta:hover{color:var(--bg);opacity:.9}
   <div class="wrap">
     <a class="brand" href="#top">Mustafa Syed</a>
     <ul>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#sentinel">Detections</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects" data-i18n="n_projects">Projects</a></li>
+      <li><a href="#skills" data-i18n="n_skills">Skills</a></li>
     </ul>
-    <a class="cta" href="#contact">Contact</a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="cta" href="#contact" data-i18n="n_contact">Contact</a>
+    </div>
   </div>
 </nav>
 
@@ -151,148 +165,127 @@ nav .cta:hover{color:var(--bg);opacity:.9}
   <div class="wrap">
     <div class="herogrid">
       <div>
-        <div class="tag">Junior security analyst</div>
-        <h1>Detection engineering and security automation.</h1>
-        <p>I design and build tools that help security teams detect threats and respond faster: Microsoft Sentinel and Defender automation, host intrusion detection, KQL detections and segmented network design. Trained on the BeCode cybersecurity programme.</p>
+        <div class="tag" data-i18n="tag">Junior security analyst</div>
+        <h1 data-i18n="h1">Detection engineering and security automation.</h1>
+        <p data-i18n="lead">I design and build tools that help security teams detect threats and respond faster: SIEM detections, security automation, host intrusion detection and segmented network design. Trained on the BeCode cybersecurity programme.</p>
         <div class="btns">
-          <a class="btn primary" href="#projects">View projects</a>
-          <a class="btn" href="Mustafa_Syed_CV.pdf" download>Download CV</a>
-          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn primary" href="#projects" data-i18n="b_view">View projects</a>
+          <a class="btn" href="Mustafa_Syed_CV.pdf" download data-i18n="b_cv">Download CV</a>
+          <a class="btn" href="#contact" data-i18n="b_contact">Get in touch</a>
         </div>
       </div>
-      <aside class="profile" aria-label="Profile summary">
-        <h2>Profile</h2>
+      <aside class="profile" aria-label="Profile">
+        <h2 data-i18n="p_h">Profile</h2>
         <dl>
-          <div><dt>Focus</dt><dd>SOC operations, detection engineering, security automation</dd></div>
-          <div><dt>Security tooling</dt><dd>Microsoft Sentinel, Defender for Endpoint, Splunk (SPL), Elastic, MITRE ATT&amp;CK, Caldera, auditd</dd></div>
-          <div><dt>Development</dt><dd>Python, Flask, aiohttp, SQLite, Bash, KQL, Docker, Git, pytest and CI</dd></div>
-          <div><dt>Networking</dt><dd>Cisco Packet Tracer, VLANs, ACLs, VPN and secure remote access</dd></div>
-          <div><dt>Certifications</dt><dd>CCNA: Introduction to Networks (Cisco Networking Academy)<br>AWS Cloud Practitioner Fundamentals (in progress)</dd></div>
-          <div><dt>Training</dt><dd>BeCode cybersecurity programme, since May 2026</dd></div>
-          <div><dt>Spoken languages</dt><dd>Urdu, Dutch, English, French</dd></div>
+          <div><dt data-i18n="p1l">Focus</dt><dd data-i18n="p1v">SOC operations, detection engineering, security automation</dd></div>
+          <div><dt data-i18n="p2l">Security tooling</dt><dd data-i18n-html="p2v">Splunk (SPL), Microsoft Sentinel, Defender for Endpoint, Elastic, MITRE ATT&amp;CK, Caldera, auditd</dd></div>
+          <div><dt data-i18n="p3l">Development</dt><dd data-i18n="p3v">Python, Flask, aiohttp, SQLite, Bash, KQL, Docker, Git, pytest, CI</dd></div>
+          <div><dt data-i18n="p4l">Networking</dt><dd data-i18n="p4v">Cisco Packet Tracer, VLANs, ACLs, VPN and secure remote access</dd></div>
+          <div><dt data-i18n="p5l">Certifications</dt><dd data-i18n-html="p5v">CCNA: Introduction to Networks (Cisco Networking Academy)<br>AWS Cloud Practitioner Fundamentals (in progress)</dd></div>
+          <div><dt data-i18n="p6l">Training</dt><dd data-i18n="p6v">BeCode cybersecurity programme, since May 2026</dd></div>
+          <div><dt data-i18n="p7l">Spoken languages</dt><dd data-i18n="p7v">Urdu, Dutch, English, French</dd></div>
         </dl>
       </aside>
     </div>
-    <div class="facts" aria-label="At a glance">
-      <div><b>4</b><span>security projects, all public on GitHub</span></div>
-      <div><b>5</b><span>BeCode missions completed (Sentinel, KQL, CTF)</span></div>
-      <div><b>3</b><span>RBAC tiers in the SOC bot</span></div>
-      <div><b>89</b><span>commits documenting the Sentinel missions</span></div>
+    <div class="facts">
+      <div><b>5</b><span data-i18n="f1l">security projects</span></div>
+      <div><b>5</b><span data-i18n="f2l">BeCode Sentinel missions completed</span></div>
+      <div><b>640+</b><span data-i18n="f3l">automated tests in the SOC platform</span></div>
+      <div><b>4</b><span data-i18n="f4l">working languages</span></div>
     </div>
   </div>
 </header>
 
 <section id="projects">
   <div class="wrap">
-    <h2>Projects</h2>
-    <p class="lede">Pick a project to see how it works, what it uses and where the code is.</p>
+    <h2 data-i18n="pr_h">Projects</h2>
+    <p class="lede" data-i18n="pr_lede">Pick a project to see how it works, what it uses and where the code is.</p>
     <div class="menu" id="menu" role="list">
-      <button type="button" role="listitem" data-pick="soc"><span class="k">Featured · Python</span><span class="t">SOC Automation Bot</span><span class="d">Discord ChatOps for Microsoft Sentinel incident triage and Defender device isolation, with RBAC and audit logging.</span><span class="go">Open project →</span></button>
-      <button type="button" role="listitem" data-pick="hids"><span class="k">Host defence · Bash</span><span class="t">Host Intrusion Detection System</span><span class="d">File integrity checks, auditd watches, tamper-evident logs and Elastic dashboards on Linux.</span><span class="go">Open project →</span></button>
-      <button type="button" role="listitem" data-pick="sentinel"><span class="k">Detection · KQL</span><span class="t">Sentinel investigations</span><span class="d">Five missions of KQL hunting, including a Kerberoasting detection tested on live activity.</span><span class="go">Open project →</span></button>
-      <button type="button" role="listitem" data-pick="network"><span class="k">Network · Packet Tracer</span><span class="t">Segmented enterprise network</span><span class="d">VLANs, ACLs, an edge firewall and central services on a collapsed-core design.</span><span class="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="soc"><span class="k" data-i18n="m1k">Featured · Python</span><span class="t" data-i18n="m1t">SOC Automation and SOAR Platform</span><span class="d" data-i18n="m1d">Splunk detections, a hardened Python backend and Discord and web triage, with 640+ automated tests.</span><span class="go" data-i18n="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="bob"><span class="k" data-i18n="m2k">Team project · Blue Team</span><span class="t" data-i18n="m2t">Bank of Belgium Red vs. Blue</span><span class="d" data-i18n="m2d">SOC portal, banking deception system and a honeypot built for a Red vs. Blue exercise.</span><span class="go" data-i18n="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="hids"><span class="k" data-i18n="m3k">Host defence · Bash</span><span class="t" data-i18n="m3t">Host Intrusion Detection System</span><span class="d" data-i18n="m3d">File integrity checks, auditd watches, tamper-evident logs and Elastic dashboards on Linux.</span><span class="go" data-i18n="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="sentinel"><span class="k" data-i18n="m4k">Detection · KQL</span><span class="t" data-i18n="m4t">Sentinel investigations</span><span class="d" data-i18n="m4d">Five missions of KQL hunting, including a Kerberoasting detection tested on live activity.</span><span class="go" data-i18n="go">Open project →</span></button>
+      <button type="button" role="listitem" data-pick="network"><span class="k" data-i18n="m5k">Network · Packet Tracer</span><span class="t" data-i18n="m5t">Segmented enterprise network</span><span class="d" data-i18n="m5d">VLANs, ACLs, an edge firewall and central services on a collapsed-core design.</span><span class="go" data-i18n="go">Open project →</span></button>
     </div>
-    <button type="button" id="back" hidden>← All projects</button>
+    <button type="button" id="back" hidden data-i18n="back">← All projects</button>
 
     <article class="proj" data-proj="soc" hidden>
       <div class="rail">
-        <span class="label">Featured</span>
-        <p>Python<br>Microsoft Sentinel<br>Defender for Endpoint</p>
-        <p><a href="https://github.com/MustafaS14/SOC_Automation_Bot">View source</a></p>
+        <span class="label" data-i18n="r_feat">Featured</span>
+        <p>Python · aiohttp · Flask<br>Splunk · Caldera<br>Sentinel · Defender</p>
+        <p><a href="https://github.com/MustafaS14/SOC_Automation_Bot" data-i18n="r_src">View source</a></p>
       </div>
       <div>
-        <h3>SOC Automation Bot and Incident Triage Assistant</h3>
-        <p>A Discord ChatOps bot that lets analysts list, inspect, enrich, contain and close Microsoft Sentinel incidents from a chat channel, without opening the Azure Portal. Every action is checked against role-based access control and written to an audit log.</p>
+        <h3 data-i18n="soc_t">SOC Automation and SOAR Platform</h3>
+        <p data-i18n="soc_p">An end-to-end security orchestration platform. Host telemetry flows into Splunk, detections mapped to MITRE ATT&amp;CK are validated with Caldera, and a custom alert action passes alerts to a hardened Python backend that stores incidents and serves a REST API. Analysts triage from Discord or from a role-based web console.</p>
+        <div class="flow" aria-hidden="true"><span>auditd</span><i>→</i><span>Splunk + SPL</span><i>→</i><span class="key">Alert action</span><i>→</i><span>aiohttp backend + REST API</span><i>→</i><span class="key">Discord / Flask console</span></div>
+        <ul class="pts"><li data-i18n-html="soc_b1"><b>Detection:</b> SPL detections mapped to MITRE ATT&amp;CK and validated with Caldera adversary emulation.</li><li data-i18n-html="soc_b2"><b>Backend:</b> hardened Python (aiohttp) service with a REST API and an incident store.</li><li data-i18n-html="soc_b3"><b>Analyst workflow:</b> triage through Discord and a role-based Flask console, with audit logging and IP enrichment from AbuseIPDB and VirusTotal.</li><li data-i18n-html="soc_b4"><b>Sentinel and Defender:</b> list, comment on and close Sentinel incidents and isolate devices through Defender for Endpoint, with three RBAC tiers, confirmation buttons and a deny-list for critical hosts.</li><li data-i18n-html="soc_b5"><b>Safe by design:</b> strict input validation against injection, etag concurrency checks and a JSON audit log of every action.</li><li data-i18n-html="soc_b6"><b>Quality:</b> 640+ automated tests running in CI.</li></ul>
+        <ul class="chips"><li>Python</li><li>aiohttp</li><li>Flask</li><li>Splunk</li><li>SPL</li><li>MITRE ATT&amp;CK</li><li>Caldera</li><li>auditd</li><li>Discord</li><li>Sentinel</li><li>Defender for Endpoint</li><li>pytest</li><li>CI</li></ul>
+      </div>
+    </article>
 
-        <div class="flow" aria-label="Request flow">
-          <span>Analyst</span><i>→</i><span>Slash command</span><i>→</i><span class="key">RBAC + validation</span><i>→</i><span>Sentinel / MDE / Threat intel</span><i>→</i><span class="key">Audit log</span>
-        </div>
-
-        <ul class="pts">
-          <li><b>Triage:</b> list, filter, show, comment on and close incidents through the SecurityInsights REST API.</li>
-          <li><b>Enrichment:</b> IP reputation from AbuseIPDB and VirusTotal queried in parallel. Private IPs are never sent to third parties.</li>
-          <li><b>Containment:</b> isolate or release devices through the Defender for Endpoint API. Each action references an incident and comments on it automatically.</li>
-          <li><b>Safety rails:</b> confirmation buttons only the requester can press, a deny-list for critical hosts such as domain controllers, etag concurrency checks on close, and strict input validation that keeps free text out of OData filters.</li>
-          <li><b>Mock mode:</b> in-memory Sentinel, MDE and threat intel data so the bot can be demonstrated without an Azure tenant.</li>
-          <li><b>Tests:</b> pytest suite using <code>httpx.MockTransport</code>, covering RBAC, injection rejection, query construction and error mapping with no network calls.</li>
-        </ul>
-
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>Command</th><th>Tier</th><th>Backend</th></tr></thead>
-            <tbody>
-              <tr><td><code>/incident list</code>, <code>show</code></td><td><span class="tier">READ</span></td><td>Sentinel incidents API</td></tr>
-              <tr><td><code>/enrich &lt;ip&gt;</code></td><td><span class="tier">READ</span></td><td>AbuseIPDB and VirusTotal</td></tr>
-              <tr><td><code>/incident comment</code>, <code>close</code></td><td><span class="tier">TRIAGE</span></td><td>Sentinel comment and update APIs</td></tr>
-              <tr><td><code>/isolate</code>, <code>/unisolate</code></td><td><span class="tier">RESPONSE</span></td><td>MDE isolate action plus incident comment</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="chips"><li>Python</li><li>discord.py</li><li>httpx</li><li>Sentinel</li><li>Defender for Endpoint</li><li>Entra ID</li><li>pytest</li><li>JSON Lines</li></ul>
+    <article class="proj" data-proj="bob" hidden>
+      <div class="rail">
+        <span class="label" data-i18n="r_team">Team project</span>
+        <p>Python · Flask<br>SQLite · Jinja2</p>
+      </div>
+      <div>
+        <h3 data-i18n="bob_t">Bank of Belgium Red vs. Blue</h3>
+        <p data-i18n="bob_p">A team exercise built around a banking scenario, with a Red team attacking and a Blue team defending. As a Blue Team member I worked on the SOC portal, the banking deception system and a honeypot with intentional vulnerabilities, and supported threat monitoring for the final presentation.</p>
+        <ul class="pts"><li data-i18n="bob_b1">Development of a SOC portal for the Blue Team.</li><li data-i18n="bob_b2">A banking deception system and a honeypot with intentional vulnerabilities.</li><li data-i18n="bob_b3">Back-end development and threat monitoring with Python, Flask, SQLite and Cryptography.</li><li data-i18n="bob_b4">Support for the final technical presentation.</li></ul>
+        <ul class="chips"><li>Python</li><li>Flask</li><li>SQLite</li><li>Cryptography</li><li>Jinja2</li><li>Bootstrap 5</li><li>HTML5</li><li>CSS3</li></ul>
       </div>
     </article>
 
     <article class="proj" data-proj="hids" hidden>
       <div class="rail">
-        <span class="label">Host defence</span>
+        <span class="label" data-i18n="r_host">Host defence</span>
         <p>Bash<br>auditd · cron<br>Elastic / Kibana</p>
-        <p><a href="https://github.com/MustafaS14/HIDS-Project-BeCode">View source</a></p>
+        <p><a href="https://github.com/MustafaS14/HIDS-Project-BeCode" data-i18n="r_src">View source</a></p>
       </div>
       <div>
-        <h3>Bash-based Host Intrusion Detection System</h3>
-        <p>A lightweight HIDS for Linux that uses only native utilities. It compares the current system against a trusted baseline and reports what changed, when, and whether it looks suspicious. It shows that useful host detection does not need a full SIEM on the monitored machine.</p>
-        <ul class="pts">
-          <li>SHA-256 file integrity monitoring, user and privilege change checks, process and listening-port monitoring, and system health trends.</li>
-          <li><code>auditd</code> watches on reconnaissance commands and on tampering with the HIDS logs.</li>
-          <li>Per-minute cron scans. Email alerts fire only for new findings: at least one HIGH or five MEDIUM alerts.</li>
-          <li>Tamper-evident log: strictly increasing alert IDs plus a hash chain, checked with <code>--verify-log</code>.</li>
-          <li>Alerts shipped to Elastic Cloud Serverless for Kibana dashboards. Exit codes map to severity for scripting.</li>
-          <li>A safe attack simulation script for demonstrating detection end to end.</li>
-        </ul>
+        <h3 data-i18n="hids_t">Bash-based Host Intrusion Detection System</h3>
+        <p data-i18n="hids_p">A custom Linux HIDS written from scratch in pure Bash, using only native utilities. It compares the current system with a trusted baseline and reports what changed, when, and whether it looks suspicious. It shows that useful host detection does not need a full SIEM on the monitored machine. I led feature enhancements and core script development and delivered the final technical presentation.</p>
+        <ul class="pts"><li data-i18n="h1b">SHA-256 file integrity monitoring, user and privilege change checks, process and listening-port monitoring, and system health trends.</li><li data-i18n-html="h2b"><code>auditd</code> watches on reconnaissance commands and on tampering with the HIDS logs.</li><li data-i18n="h3b">Per-minute cron scans. Email alerts fire only for new findings: at least one HIGH or five MEDIUM alerts.</li><li data-i18n-html="h4b">Tamper-evident log: strictly increasing alert IDs plus a hash chain, checked with <code>--verify-log</code>.</li><li data-i18n="h5b">Alerts shipped to Elastic Cloud Serverless for Kibana dashboards. Exit codes map to severity for scripting.</li><li data-i18n="h6b">A safe attack simulation script for demonstrating detection end to end.</li></ul>
         <ul class="chips"><li>Bash</li><li>auditd</li><li>cron</li><li>sha256sum</li><li>Elastic</li><li>Kibana</li><li>JSONL</li></ul>
       </div>
     </article>
 
-    <article class="proj" data-proj="sentinel" hidden id="detections">
+    <article class="proj" data-proj="sentinel" hidden>
       <div class="rail">
-        <span class="label">Detection engineering</span>
+        <span class="label" data-i18n="r_det">Detection engineering</span>
         <p>Microsoft Sentinel<br>KQL · Active Directory</p>
-        <p><a href="https://github.com/MustafaS14/SPE-BeCode">View source</a></p>
+        <p><a href="https://github.com/MustafaS14/SPE-BeCode" data-i18n="r_src">View source</a></p>
       </div>
       <div>
-        <h3>Sentinel investigations and detection rules</h3>
-        <p>Mission write-ups from a hands-on Sentinel lab on the hamilton.corp environment. Each one is documented step by step with KQL queries, a detection report and an analytics rule, and submitted against CTF flags.</p>
+        <h3 data-i18n="s_t">Sentinel investigations and detection rules</h3>
+        <p data-i18n="s_p">Mission write-ups from a hands-on Sentinel lab on the hamilton.corp environment. Each one is documented step by step with KQL queries, a detection report and an analytics rule, and submitted against CTF flags.</p>
         <div class="tablewrap">
           <table>
-            <thead><tr><th>Mission</th><th>Topic</th><th>Outcome</th></tr></thead>
+            <thead><tr><th data-i18n="th_m">Mission</th><th data-i18n="th_t">Topic</th><th data-i18n="th_o">Outcome</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>Sentinel lab and CTF</td><td>Runbook, KQL queries, intrusion detection report, analytics rule</td></tr>
-              <tr><td>2</td><td>First intrusion</td><td class="done">All five flags accepted</td></tr>
-              <tr><td>3</td><td>Locked out</td><td class="done">Five steps and flags complete</td></tr>
-              <tr><td>4</td><td>Rogue service account</td><td class="done">Nine steps and four flags complete</td></tr>
-              <tr><td>5</td><td>Detection at the source</td><td class="done">Built and tested a Kerberoasting detection, then used it to triage a classmate's live activity</td></tr>
+              <tr><td>1</td><td data-i18n="r1t">Sentinel lab and CTF</td><td data-i18n="r1o">Runbook, KQL queries, intrusion detection report, analytics rule</td></tr>
+              <tr><td>2</td><td data-i18n="r2t">First intrusion</td><td class="done" data-i18n="r2o">All five flags accepted</td></tr>
+              <tr><td>3</td><td data-i18n="r3t">Locked out</td><td class="done" data-i18n="r3o">Five steps and flags complete</td></tr>
+              <tr><td>4</td><td data-i18n="r4t">Rogue service account</td><td class="done" data-i18n="r4o">Nine steps and four flags complete</td></tr>
+              <tr><td>5</td><td data-i18n="r5t">Detection at the source</td><td class="done" data-i18n="r5o">Built and tested a Kerberoasting detection, then used it to triage a classmate's live activity</td></tr>
             </tbody>
           </table>
         </div>
-        <ul class="chips"><li>KQL</li><li>Microsoft Sentinel</li><li>Azure Monitor Agent</li><li>Data Collection Rules</li><li>Kerberoasting</li><li>Incident response</li></ul>
+        <ul class="chips"><li>KQL</li><li>Microsoft Sentinel</li><li>Azure Monitor Agent</li><li>Data Collection Rules</li><li>Kerberoasting</li></ul>
       </div>
     </article>
 
     <article class="proj" data-proj="network" hidden>
       <div class="rail">
-        <span class="label">Network security</span>
+        <span class="label" data-i18n="r_net">Network security</span>
         <p>Cisco Packet Tracer<br>VLANs · ACLs</p>
-        <p><a href="https://github.com/MustafaS14/Network-Security-Documentation">View source</a></p>
+        <p><a href="https://github.com/MustafaS14/Network-Security-Documentation" data-i18n="r_src">View source</a></p>
       </div>
       <div>
-        <h3>Segmented enterprise network design</h3>
-        <p>A simulated enterprise network on a collapsed-core star topology. A Layer 3 core switch handles inter-VLAN routing and policy enforcement, with an edge firewall and centralised services.</p>
-        <ul class="pts">
-          <li>VLAN segmentation and subnetting for Production, IT Administration, Management, Support, Study and Server Room departments, plus a dedicated printing VLAN.</li>
-          <li>ACL-based traffic control and edge firewall filtering.</li>
-          <li>Central DHCP, DNS, HTTP and RADIUS services, verified with ping and traceroute.</li>
-          <li>Documentation of the IP plan, VLAN design, ACL rules and design rationale, with device configurations.</li>
-        </ul>
+        <h3 data-i18n="n_t">Segmented enterprise network design</h3>
+        <p data-i18n="n_p">A CCNA networking project for a team of five, answering an RFQ. The design is a collapsed-core star topology where a Layer 3 core switch handles inter-VLAN routing and policy enforcement, with an edge firewall and centralised services. I carried out the end-to-end network testing and the technical documentation, and the team presented the result to peers.</p>
+        <ul class="pts"><li data-i18n="n1">VLAN segmentation and subnetting for Production, IT Administration, Management, Support, Study and Server Room departments, plus a dedicated printing VLAN.</li><li data-i18n="n2">ACL-based traffic control and edge firewall filtering.</li><li data-i18n="n3">Central DHCP, DNS, HTTP and RADIUS services, verified with ping and traceroute.</li><li data-i18n="n4">Documentation of the IP plan, VLAN design, ACL rules and design rationale, with device configurations.</li></ul>
         <ul class="chips"><li>Packet Tracer</li><li>VLAN</li><li>ACL</li><li>Firewall</li><li>RADIUS</li><li>DHCP / DNS</li></ul>
       </div>
     </article>
@@ -301,24 +294,24 @@ nav .cta:hover{color:var(--bg);opacity:.9}
 
 <section id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
-    <p class="lede">Grouped by what the projects above demonstrate.</p>
+    <h2 data-i18n="sk_h">Skills</h2>
+    <p class="lede" data-i18n="sk_lede">Grouped by what the projects above demonstrate.</p>
     <div class="grid">
-      <div class="card"><h3>Detection and response</h3><ul><li>Microsoft Sentinel incidents and analytics rules</li><li>KQL and Splunk SPL detections</li><li>MITRE ATT&amp;CK mapping, validated with Caldera</li><li>Defender for Endpoint device isolation</li><li>Kerberoasting and rogue service accounts</li></ul></div>
-      <div class="card"><h3>Automation and engineering</h3><ul><li>Python, Flask, aiohttp, SQLite, Bash</li><li>REST APIs and OAuth via Entra ID</li><li>Docker, Git and GitHub</li><li>Automated testing with pytest and CI</li><li>Audit logging and secure configuration</li></ul></div>
-      <div class="card"><h3>Host and network security</h3><ul><li>File integrity monitoring and auditd telemetry</li><li>Elastic and Kibana dashboards</li><li>VLAN segmentation, ACLs, firewalls, VPN</li><li>Linux administration and VirtualBox labs</li></ul></div>
-      <div class="card"><h3>Practice</h3><ul><li>Blue team work on a Red vs. Blue banking project</li><li>Least privilege and human-in-the-loop design</li><li>Input validation and injection defence</li><li>Technical documentation and presentations</li></ul></div>
+      <div class="card"><h3 data-i18n="c1h">Detection and response</h3><ul><li data-i18n="c1a">Microsoft Sentinel incidents and analytics rules</li><li data-i18n="c1b">KQL and Splunk SPL detections</li><li data-i18n="c1c">MITRE ATT&amp;CK mapping, validated with Caldera</li><li data-i18n="c1d">Defender for Endpoint device isolation</li><li data-i18n="c1e">Kerberoasting and rogue service accounts</li></ul></div>
+      <div class="card"><h3 data-i18n="c2h">Automation and engineering</h3><ul><li data-i18n="c2a">Python, Flask, aiohttp, SQLite, Bash</li><li data-i18n="c2b">REST APIs and OAuth via Entra ID</li><li data-i18n="c2c">Docker, Git and GitHub</li><li data-i18n="c2d">Automated testing with pytest and CI</li><li data-i18n="c2e">Audit logging and secure configuration</li></ul></div>
+      <div class="card"><h3 data-i18n="c3h">Host and network security</h3><ul><li data-i18n="c3a">File integrity monitoring and auditd telemetry</li><li data-i18n="c3b">Elastic and Kibana dashboards</li><li data-i18n="c3c">VLAN segmentation, ACLs, firewalls, VPN</li><li data-i18n="c3d">Linux administration and VirtualBox labs</li></ul></div>
+      <div class="card"><h3 data-i18n="c4h">Practice</h3><ul><li data-i18n="c4a">Blue team work on a Red vs. Blue banking project</li><li data-i18n="c4b">Least privilege and human-in-the-loop design</li><li data-i18n="c4c">Input validation and injection defence</li><li data-i18n="c4d">Technical documentation and presentations</li></ul></div>
     </div>
   </div>
 </section>
 
 <footer id="contact">
   <div class="wrap">
-    <h2 style="font-size:28px;margin-bottom:10px;color:var(--ink)">Contact</h2>
-    <p>Open to junior SOC analyst, detection engineering and security automation roles. Based in Brussels, fluent in Urdu, Dutch, English and French.</p>
-    <p>Phone: <a href="tel:+32465800692">+32 465 800 692</a><br>Email: <a href="mailto:mustafasyed82@gmail.com">mustafasyed82@gmail.com</a></p>
+    <h2 style="font-size:28px;margin-bottom:10px;color:var(--ink)" data-i18n="ct_h">Contact</h2>
+    <p data-i18n="ct_p">Open to junior SOC analyst, detection engineering and security automation roles. Based in Brussels, fluent in Urdu, Dutch, English and French.</p>
+    <p><span data-i18n-html="ct_l1">Phone: <a href="tel:+32465800692">+32 465 800 692</a></span><br><span data-i18n-html="ct_l2">Email: <a href="mailto:mustafasyed82@gmail.com">mustafasyed82@gmail.com</a></span></p>
     <div class="contact">
-      <a class="btn primary" href="Mustafa_Syed_CV.pdf" download>Download CV</a>
+      <a class="btn primary" href="Mustafa_Syed_CV.pdf" download data-i18n="b_cv">Download CV</a>
       <a class="btn" href="https://www.linkedin.com/in/mustafa-syed-6ab9bb410">LinkedIn</a>
       <a class="btn" href="https://github.com/MustafaS14">GitHub</a>
     </div>
@@ -327,7 +320,22 @@ nav .cta:hover{color:var(--bg);opacity:.9}
 
 <script>
 (function(){
-  var ids=['soc','hids','sentinel','network'];
+  var DICT={"en": {"n_projects": "Projects", "n_skills": "Skills", "n_contact": "Contact", "tag": "Junior security analyst", "h1": "Detection engineering and security automation.", "lead": "I design and build tools that help security teams detect threats and respond faster: SIEM detections, security automation, host intrusion detection and segmented network design. Trained on the BeCode cybersecurity programme.", "b_view": "View projects", "b_cv": "Download CV", "b_contact": "Get in touch", "p_h": "Profile", "p1l": "Focus", "p1v": "SOC operations, detection engineering, security automation", "p2l": "Security tooling", "p2v": "Splunk (SPL), Microsoft Sentinel, Defender for Endpoint, Elastic, MITRE ATT&amp;CK, Caldera, auditd", "p3l": "Development", "p3v": "Python, Flask, aiohttp, SQLite, Bash, KQL, Docker, Git, pytest, CI", "p4l": "Networking", "p4v": "Cisco Packet Tracer, VLANs, ACLs, VPN and secure remote access", "p5l": "Certifications", "p5v": "CCNA: Introduction to Networks (Cisco Networking Academy)<br>AWS Cloud Practitioner Fundamentals (in progress)", "p6l": "Training", "p6v": "BeCode cybersecurity programme, since May 2026", "p7l": "Spoken languages", "p7v": "Urdu, Dutch, English, French", "f1l": "security projects", "f2l": "BeCode Sentinel missions completed", "f3l": "automated tests in the SOC platform", "f4l": "working languages", "pr_h": "Projects", "pr_lede": "Pick a project to see how it works, what it uses and where the code is.", "back": "← All projects", "go": "Open project →", "m1k": "Featured · Python", "m1t": "SOC Automation and SOAR Platform", "m1d": "Splunk detections, a hardened Python backend and Discord and web triage, with 640+ automated tests.", "m2k": "Team project · Blue Team", "m2t": "Bank of Belgium Red vs. Blue", "m2d": "SOC portal, banking deception system and a honeypot built for a Red vs. Blue exercise.", "m3k": "Host defence · Bash", "m3t": "Host Intrusion Detection System", "m3d": "File integrity checks, auditd watches, tamper-evident logs and Elastic dashboards on Linux.", "m4k": "Detection · KQL", "m4t": "Sentinel investigations", "m4d": "Five missions of KQL hunting, including a Kerberoasting detection tested on live activity.", "m5k": "Network · Packet Tracer", "m5t": "Segmented enterprise network", "m5d": "VLANs, ACLs, an edge firewall and central services on a collapsed-core design.", "r_feat": "Featured", "r_team": "Team project", "r_host": "Host defence", "r_det": "Detection engineering", "r_net": "Network security", "r_src": "View source", "soc_t": "SOC Automation and SOAR Platform", "soc_p": "An end-to-end security orchestration platform. Host telemetry flows into Splunk, detections mapped to MITRE ATT&CK are validated with Caldera, and a custom alert action passes alerts to a hardened Python backend that stores incidents and serves a REST API. Analysts triage from Discord or from a role-based web console.", "soc_b1": "<b>Detection:</b> SPL detections mapped to MITRE ATT&amp;CK and validated with Caldera adversary emulation.", "soc_b2": "<b>Backend:</b> hardened Python (aiohttp) service with a REST API and an incident store.", "soc_b3": "<b>Analyst workflow:</b> triage through Discord and a role-based Flask console, with audit logging and IP enrichment from AbuseIPDB and VirusTotal.", "soc_b4": "<b>Sentinel and Defender:</b> list, comment on and close Sentinel incidents and isolate devices through Defender for Endpoint, with three RBAC tiers, confirmation buttons and a deny-list for critical hosts.", "soc_b5": "<b>Safe by design:</b> strict input validation against injection, etag concurrency checks and a JSON audit log of every action.", "soc_b6": "<b>Quality:</b> 640+ automated tests running in CI.", "bob_t": "Bank of Belgium Red vs. Blue", "bob_p": "A team exercise built around a banking scenario, with a Red team attacking and a Blue team defending. As a Blue Team member I worked on the SOC portal, the banking deception system and a honeypot with intentional vulnerabilities, and supported threat monitoring for the final presentation.", "bob_b1": "Development of a SOC portal for the Blue Team.", "bob_b2": "A banking deception system and a honeypot with intentional vulnerabilities.", "bob_b3": "Back-end development and threat monitoring with Python, Flask, SQLite and Cryptography.", "bob_b4": "Support for the final technical presentation.", "hids_t": "Bash-based Host Intrusion Detection System", "hids_p": "A custom Linux HIDS written from scratch in pure Bash, using only native utilities. It compares the current system with a trusted baseline and reports what changed, when, and whether it looks suspicious. It shows that useful host detection does not need a full SIEM on the monitored machine. I led feature enhancements and core script development and delivered the final technical presentation.", "h1b": "SHA-256 file integrity monitoring, user and privilege change checks, process and listening-port monitoring, and system health trends.", "h2b": "<code>auditd</code> watches on reconnaissance commands and on tampering with the HIDS logs.", "h3b": "Per-minute cron scans. Email alerts fire only for new findings: at least one HIGH or five MEDIUM alerts.", "h4b": "Tamper-evident log: strictly increasing alert IDs plus a hash chain, checked with <code>--verify-log</code>.", "h5b": "Alerts shipped to Elastic Cloud Serverless for Kibana dashboards. Exit codes map to severity for scripting.", "h6b": "A safe attack simulation script for demonstrating detection end to end.", "s_t": "Sentinel investigations and detection rules", "s_p": "Mission write-ups from a hands-on Sentinel lab on the hamilton.corp environment. Each one is documented step by step with KQL queries, a detection report and an analytics rule, and submitted against CTF flags.", "th_m": "Mission", "th_t": "Topic", "th_o": "Outcome", "r1t": "Sentinel lab and CTF", "r1o": "Runbook, KQL queries, intrusion detection report, analytics rule", "r2t": "First intrusion", "r2o": "All five flags accepted", "r3t": "Locked out", "r3o": "Five steps and flags complete", "r4t": "Rogue service account", "r4o": "Nine steps and four flags complete", "r5t": "Detection at the source", "r5o": "Built and tested a Kerberoasting detection, then used it to triage a classmate's live activity", "n_t": "Segmented enterprise network design", "n_p": "A CCNA networking project for a team of five, answering an RFQ. The design is a collapsed-core star topology where a Layer 3 core switch handles inter-VLAN routing and policy enforcement, with an edge firewall and centralised services. I carried out the end-to-end network testing and the technical documentation, and the team presented the result to peers.", "n1": "VLAN segmentation and subnetting for Production, IT Administration, Management, Support, Study and Server Room departments, plus a dedicated printing VLAN.", "n2": "ACL-based traffic control and edge firewall filtering.", "n3": "Central DHCP, DNS, HTTP and RADIUS services, verified with ping and traceroute.", "n4": "Documentation of the IP plan, VLAN design, ACL rules and design rationale, with device configurations.", "sk_h": "Skills", "sk_lede": "Grouped by what the projects above demonstrate.", "c1h": "Detection and response", "c1a": "Microsoft Sentinel incidents and analytics rules", "c1b": "KQL and Splunk SPL detections", "c1c": "MITRE ATT&CK mapping, validated with Caldera", "c1d": "Defender for Endpoint device isolation", "c1e": "Kerberoasting and rogue service accounts", "c2h": "Automation and engineering", "c2a": "Python, Flask, aiohttp, SQLite, Bash", "c2b": "REST APIs and OAuth via Entra ID", "c2c": "Docker, Git and GitHub", "c2d": "Automated testing with pytest and CI", "c2e": "Audit logging and secure configuration", "c3h": "Host and network security", "c3a": "File integrity monitoring and auditd telemetry", "c3b": "Elastic and Kibana dashboards", "c3c": "VLAN segmentation, ACLs, firewalls, VPN", "c3d": "Linux administration and VirtualBox labs", "c4h": "Practice", "c4a": "Blue team work on a Red vs. Blue banking project", "c4b": "Least privilege and human-in-the-loop design", "c4c": "Input validation and injection defence", "c4d": "Technical documentation and presentations", "ct_h": "Contact", "ct_p": "Open to junior SOC analyst, detection engineering and security automation roles. Based in Brussels, fluent in Urdu, Dutch, English and French.", "ct_l1": "Phone: <a href=\"tel:+32465800692\">+32 465 800 692</a>", "ct_l2": "Email: <a href=\"mailto:mustafasyed82@gmail.com\">mustafasyed82@gmail.com</a>"}, "nl": {"n_projects": "Projecten", "n_skills": "Vaardigheden", "n_contact": "Contact", "tag": "Junior security analist", "h1": "Detection engineering en beveiligingsautomatisering.", "lead": "Ik ontwerp en bouw tools waarmee securityteams bedreigingen sneller detecteren en erop reageren: SIEM-detecties, beveiligingsautomatisering, host intrusion detection en gesegmenteerde netwerkontwerpen. Opgeleid via het cybersecurityprogramma van BeCode.", "b_view": "Bekijk projecten", "b_cv": "CV downloaden", "b_contact": "Neem contact op", "p_h": "Profiel", "p1l": "Focus", "p1v": "SOC-operaties, detection engineering, beveiligingsautomatisering", "p2l": "Securitytools", "p2v": "Splunk (SPL), Microsoft Sentinel, Defender for Endpoint, Elastic, MITRE ATT&amp;CK, Caldera, auditd", "p3l": "Ontwikkeling", "p3v": "Python, Flask, aiohttp, SQLite, Bash, KQL, Docker, Git, pytest, CI", "p4l": "Netwerken", "p4v": "Cisco Packet Tracer, VLAN's, ACL's, VPN en veilige toegang op afstand", "p5l": "Certificeringen", "p5v": "CCNA: Introduction to Networks (Cisco Networking Academy)<br>AWS Cloud Practitioner Fundamentals (in uitvoering)", "p6l": "Opleiding", "p6v": "Cybersecurityprogramma van BeCode, sinds mei 2026", "p7l": "Gesproken talen", "p7v": "Urdu, Nederlands, Engels, Frans", "f1l": "beveiligingsprojecten", "f2l": "BeCode Sentinel-missies voltooid", "f3l": "geautomatiseerde tests in het SOC-platform", "f4l": "werktalen", "pr_h": "Projecten", "pr_lede": "Kies een project om te zien hoe het werkt, wat het gebruikt en waar de code staat.", "back": "← Alle projecten", "go": "Project openen →", "m1k": "Uitgelicht · Python", "m1t": "SOC Automation and SOAR Platform", "m1d": "Splunk-detecties, een beveiligde Python-backend en triage via Discord en web, met 640+ geautomatiseerde tests.", "m2k": "Teamproject · Blue Team", "m2t": "Bank of Belgium Red vs. Blue", "m2d": "SOC-portaal, banking deception-systeem en een honeypot voor een Red vs. Blue-oefening.", "m3k": "Hostbeveiliging · Bash", "m3t": "Host Intrusion Detection System", "m3d": "Bestandsintegriteitscontroles, auditd-bewaking, manipulatiebestendige logs en Elastic-dashboards op Linux.", "m4k": "Detectie · KQL", "m4t": "Sentinel-onderzoeken", "m4d": "Vijf missies met KQL-hunting, waaronder een Kerberoasting-detectie getest op live activiteit.", "m5k": "Netwerk · Packet Tracer", "m5t": "Gesegmenteerd bedrijfsnetwerk", "m5d": "VLAN's, ACL's, een edge-firewall en centrale diensten op een collapsed-core-ontwerp.", "r_feat": "Uitgelicht", "r_team": "Teamproject", "r_host": "Hostbeveiliging", "r_det": "Detection engineering", "r_net": "Netwerkbeveiliging", "r_src": "Broncode bekijken", "soc_t": "SOC Automation and SOAR Platform", "soc_p": "Een end-to-end beveiligingsorkestratieplatform. Host-telemetrie gaat naar Splunk, detecties gekoppeld aan MITRE ATT&CK worden gevalideerd met Caldera en een eigen alert action stuurt meldingen door naar een beveiligde Python-backend die incidenten opslaat en een REST API aanbiedt. Analisten doen triage via Discord of via een webconsole met rolgebaseerde toegang.", "soc_b1": "<b>Detectie:</b> SPL-detecties gekoppeld aan MITRE ATT&amp;CK en gevalideerd met Caldera-aanvalssimulatie.", "soc_b2": "<b>Backend:</b> beveiligde Python-service (aiohttp) met een REST API en een incidentenopslag.", "soc_b3": "<b>Werkwijze voor analisten:</b> triage via Discord en een Flask-console met rolgebaseerde toegang, met auditlogging en IP-verrijking via AbuseIPDB en VirusTotal.", "soc_b4": "<b>Sentinel en Defender:</b> incidenten in Sentinel opvragen, van commentaar voorzien en sluiten en apparaten isoleren via Defender for Endpoint, met drie RBAC-niveaus, bevestigingsknoppen en een deny-list voor kritieke hosts.", "soc_b5": "<b>Veilig ontworpen:</b> strikte invoervalidatie tegen injectie, etag-controles voor gelijktijdige wijzigingen en een JSON-auditlog van elke actie.", "soc_b6": "<b>Kwaliteit:</b> 640+ geautomatiseerde tests in CI.", "bob_t": "Bank of Belgium Red vs. Blue", "bob_p": "Een teamoefening rond een bankscenario, waarbij een Red team aanviel en een Blue team verdedigde. Als lid van het Blue Team werkte ik aan het SOC-portaal, het banking deception-systeem en een honeypot met opzettelijke kwetsbaarheden, en ondersteunde ik de bedreigingsmonitoring voor de eindpresentatie.", "bob_b1": "Ontwikkeling van een SOC-portaal voor het Blue Team.", "bob_b2": "Een banking deception-systeem en een honeypot met opzettelijke kwetsbaarheden.", "bob_b3": "Back-endontwikkeling en bedreigingsmonitoring met Python, Flask, SQLite en Cryptography.", "bob_b4": "Ondersteuning van de technische eindpresentatie.", "hids_t": "Host Intrusion Detection System in Bash", "hids_p": "Een eigen HIDS voor Linux, van nul geschreven in pure Bash met enkel native hulpprogramma's. Het vergelijkt het huidige systeem met een vertrouwde baseline en meldt wat er veranderd is, wanneer, en of het verdacht lijkt. Het toont aan dat nuttige hostdetectie geen volledige SIEM op de bewaakte machine vereist. Ik leidde de uitbreiding van functies en de ontwikkeling van de kernscripts en gaf de technische eindpresentatie.", "h1b": "SHA-256-bestandsintegriteitsbewaking, controles op gebruikers- en rechtenwijzigingen, bewaking van processen en luisterende poorten, en trends in systeemgezondheid.", "h2b": "<code>auditd</code>-bewaking van verkenningscommando's en van manipulatie van de HIDS-logs.", "h3b": "Cron-scans elke minuut. E-mailmeldingen volgen alleen bij nieuwe bevindingen: minstens één HIGH- of vijf MEDIUM-meldingen.", "h4b": "Manipulatiebestendig log: strikt oplopende alert-ID's plus een hashketen, gecontroleerd met <code>--verify-log</code>.", "h5b": "Meldingen worden naar Elastic Cloud Serverless gestuurd voor Kibana-dashboards. Exitcodes volgen de ernst, handig voor scripting.", "h6b": "Een veilig aanvalssimulatiescript om de detectie van begin tot einde te demonstreren.", "s_t": "Sentinel-onderzoeken en detectieregels", "s_p": "Missierapporten uit een praktisch Sentinel-lab op de hamilton.corp-omgeving. Elke missie is stap voor stap gedocumenteerd met KQL-query's, een detectierapport en een analyseregel en ingediend via CTF-flags.", "th_m": "Missie", "th_t": "Onderwerp", "th_o": "Resultaat", "r1t": "Sentinel-lab en CTF", "r1o": "Runbook, KQL-query's, rapport over inbraakdetectie, analyseregel", "r2t": "Eerste inbraak", "r2o": "Alle vijf flags aanvaard", "r3t": "Buitengesloten", "r3o": "Vijf stappen en flags voltooid", "r4t": "Kwaadaardig serviceaccount", "r4o": "Negen stappen en vier flags voltooid", "r5t": "Detectie aan de bron", "r5o": "Een Kerberoasting-detectie gebouwd en getest, en daarmee de live activiteit van een klasgenoot beoordeeld", "n_t": "Ontwerp van een gesegmenteerd bedrijfsnetwerk", "n_p": "Een CCNA-netwerkproject voor een team van vijf, als antwoord op een RFQ. Het ontwerp is een collapsed-core-sterntopologie waarbij een Layer 3-coreswitch het routeren tussen VLAN's en de beleidshandhaving verzorgt, met een edge-firewall en gecentraliseerde diensten. Ik voerde de end-to-end netwerktests en de technische documentatie uit en het team presenteerde het resultaat aan de medestudenten.", "n1": "VLAN-segmentatie en subnetting voor de afdelingen Production, IT Administration, Management, Support, Study en Server Room, plus een apart VLAN voor printers.", "n2": "Verkeerscontrole met ACL's en filtering via een edge-firewall.", "n3": "Centrale DHCP-, DNS-, HTTP- en RADIUS-diensten, geverifieerd met ping en traceroute.", "n4": "Documentatie van het IP-plan, VLAN-ontwerp, ACL-regels en ontwerpkeuzes, met apparaatconfiguraties.", "sk_h": "Vaardigheden", "sk_lede": "Gegroepeerd naar wat de projecten hierboven laten zien.", "c1h": "Detectie en respons", "c1a": "Microsoft Sentinel-incidenten en analyseregels", "c1b": "KQL- en Splunk SPL-detecties", "c1c": "MITRE ATT&CK-mapping, gevalideerd met Caldera", "c1d": "Apparaatisolatie met Defender for Endpoint", "c1e": "Kerberoasting en kwaadaardige serviceaccounts", "c2h": "Automatisering en engineering", "c2a": "Python, Flask, aiohttp, SQLite, Bash", "c2b": "REST API's en OAuth via Entra ID", "c2c": "Docker, Git and GitHub", "c2d": "Geautomatiseerd testen met pytest en CI", "c2e": "Auditlogging en veilige configuratie", "c3h": "Host- en netwerkbeveiliging", "c3a": "Bestandsintegriteitsbewaking en auditd-telemetrie", "c3b": "Elastic- en Kibana-dashboards", "c3c": "VLAN-segmentatie, ACL's, firewalls, VPN", "c3d": "Linux-beheer en VirtualBox-labs", "c4h": "In de praktijk", "c4a": "Blue team-werk in een Red vs. Blue-bankproject", "c4b": "Least privilege en human-in-the-loop-ontwerp", "c4c": "Invoervalidatie en bescherming tegen injectie", "c4d": "Technische documentatie en presentaties", "ct_h": "Contact", "ct_p": "Open voor functies als junior SOC-analist, detection engineer en security automation. Gevestigd in Brussel, vloeiend in Urdu, Nederlands, Engels en Frans.", "ct_l1": "Telefoon: <a href=\"tel:+32465800692\">+32 465 800 692</a>", "ct_l2": "E-mail: <a href=\"mailto:mustafasyed82@gmail.com\">mustafasyed82@gmail.com</a>"}, "fr": {"n_projects": "Projets", "n_skills": "Compétences", "n_contact": "Contact", "tag": "Analyste sécurité junior", "h1": "Ingénierie de la détection et automatisation de la sécurité.", "lead": "Je conçois et développe des outils qui aident les équipes de sécurité à détecter les menaces et à réagir plus vite : détections SIEM, automatisation de la sécurité, détection d'intrusion sur hôte et conception de réseaux segmentés. Formé au programme de cybersécurité de BeCode.", "b_view": "Voir les projets", "b_cv": "Télécharger le CV", "b_contact": "Me contacter", "p_h": "Profil", "p1l": "Spécialité", "p1v": "Opérations SOC, ingénierie de la détection, automatisation de la sécurité", "p2l": "Outils de sécurité", "p2v": "Splunk (SPL), Microsoft Sentinel, Defender for Endpoint, Elastic, MITRE ATT&amp;CK, Caldera, auditd", "p3l": "Développement", "p3v": "Python, Flask, aiohttp, SQLite, Bash, KQL, Docker, Git, pytest, CI", "p4l": "Réseaux", "p4v": "Cisco Packet Tracer, VLAN, ACL, VPN et accès distant sécurisé", "p5l": "Certifications", "p5v": "CCNA: Introduction to Networks (Cisco Networking Academy)<br>AWS Cloud Practitioner Fundamentals (en cours)", "p6l": "Formation", "p6v": "Programme de cybersécurité de BeCode, depuis mai 2026", "p7l": "Langues parlées", "p7v": "Ourdou, néerlandais, anglais, français", "f1l": "projets de sécurité", "f2l": "missions Sentinel BeCode terminées", "f3l": "tests automatisés dans la plateforme SOC", "f4l": "langues de travail", "pr_h": "Projets", "pr_lede": "Choisissez un projet pour voir son fonctionnement, ses outils et où se trouve le code.", "back": "← Tous les projets", "go": "Ouvrir le projet →", "m1k": "À la une · Python", "m1t": "SOC Automation and SOAR Platform", "m1d": "Détections Splunk, back-end Python renforcé et triage via Discord et web, avec plus de 640 tests automatisés.", "m2k": "Projet d'équipe · Blue Team", "m2t": "Bank of Belgium Red vs. Blue", "m2d": "Portail SOC, système de leurre bancaire et honeypot conçus pour un exercice Red vs. Blue.", "m3k": "Sécurité des hôtes · Bash", "m3t": "Système de détection d'intrusion sur hôte", "m3d": "Contrôles d'intégrité des fichiers, surveillance auditd, journaux infalsifiables et tableaux de bord Elastic sous Linux.", "m4k": "Détection · KQL", "m4t": "Enquêtes Sentinel", "m4d": "Cinq missions de chasse KQL, dont une détection de Kerberoasting testée sur une activité réelle.", "m5k": "Réseau · Packet Tracer", "m5t": "Réseau d'entreprise segmenté", "m5d": "VLAN, ACL, pare-feu périmétrique et services centralisés sur une architecture collapsed core.", "r_feat": "À la une", "r_team": "Projet d'équipe", "r_host": "Sécurité des hôtes", "r_det": "Ingénierie de la détection", "r_net": "Sécurité réseau", "r_src": "Voir le code source", "soc_t": "SOC Automation and SOAR Platform", "soc_p": "Une plateforme d'orchestration de la sécurité de bout en bout. La télémétrie des hôtes alimente Splunk, les détections associées à MITRE ATT&CK sont validées avec Caldera, et une alert action personnalisée transmet les alertes à un back-end Python renforcé qui stocke les incidents et expose une API REST. Les analystes font le triage depuis Discord ou une console web avec contrôle d'accès par rôles.", "soc_b1": "<b>Détection :</b> détections SPL associées à MITRE ATT&amp;CK et validées par émulation d'adversaire avec Caldera.", "soc_b2": "<b>Back-end :</b> service Python (aiohttp) renforcé avec une API REST et un stockage des incidents.", "soc_b3": "<b>Flux de travail des analystes :</b> triage via Discord et une console Flask avec accès par rôles, journalisation d'audit et enrichissement d'IP via AbuseIPDB et VirusTotal.", "soc_b4": "<b>Sentinel et Defender :</b> lister, commenter et clôturer des incidents Sentinel et isoler des appareils via Defender for Endpoint, avec trois niveaux RBAC, des boutons de confirmation et une liste d'exclusion pour les hôtes critiques.", "soc_b5": "<b>Sécurisé par conception :</b> validation stricte des entrées contre l'injection, contrôles de concurrence par etag et journal d'audit JSON de chaque action.", "soc_b6": "<b>Qualité :</b> plus de 640 tests automatisés exécutés en CI.", "bob_t": "Bank of Belgium Red vs. Blue", "bob_p": "Un exercice d'équipe autour d'un scénario bancaire, avec une équipe Red à l'attaque et une équipe Blue en défense. Membre de la Blue Team, j'ai travaillé sur le portail SOC, le système de leurre bancaire et un honeypot présentant des vulnérabilités volontaires, et j'ai appuyé la surveillance des menaces pour la présentation finale.", "bob_b1": "Développement d'un portail SOC pour la Blue Team.", "bob_b2": "Un système de leurre bancaire et un honeypot avec des vulnérabilités volontaires.", "bob_b3": "Développement back-end et surveillance des menaces avec Python, Flask, SQLite et Cryptography.", "bob_b4": "Appui à la présentation technique finale.", "hids_t": "Système de détection d'intrusion sur hôte en Bash", "hids_p": "Un HIDS Linux sur mesure, écrit de zéro en Bash pur avec uniquement des utilitaires natifs. Il compare le système actuel à une référence de confiance et indique ce qui a changé, quand, et si cela semble suspect. Il montre qu'une détection efficace sur hôte ne nécessite pas de SIEM complet sur la machine surveillée. J'ai mené les améliorations fonctionnelles et le développement des scripts principaux, et présenté l'exposé technique final.", "h1b": "Surveillance de l'intégrité des fichiers par SHA-256, contrôle des changements d'utilisateurs et de privilèges, surveillance des processus et des ports en écoute, et tendances de santé du système.", "h2b": "Surveillance <code>auditd</code> des commandes de reconnaissance et des tentatives de falsification des journaux du HIDS.", "h3b": "Analyses cron chaque minute. Les alertes e-mail ne partent que pour les nouveaux constats : au moins une alerte HIGH ou cinq MEDIUM.", "h4b": "Journal infalsifiable : identifiants d'alerte strictement croissants et chaîne de hachage, vérifiés avec <code>--verify-log</code>.", "h5b": "Alertes envoyées vers Elastic Cloud Serverless pour les tableaux de bord Kibana. Les codes de sortie reflètent la gravité, utile pour l'automatisation.", "h6b": "Un script de simulation d'attaque sans danger pour démontrer la détection de bout en bout.", "s_t": "Enquêtes Sentinel et règles de détection", "s_p": "Comptes rendus de missions d'un laboratoire Sentinel pratique sur l'environnement hamilton.corp. Chacune est documentée pas à pas avec des requêtes KQL, un rapport de détection et une règle d'analyse, et validée par des flags CTF.", "th_m": "Mission", "th_t": "Sujet", "th_o": "Résultat", "r1t": "Laboratoire Sentinel et CTF", "r1o": "Runbook, requêtes KQL, rapport de détection d'intrusion, règle d'analyse", "r2t": "Première intrusion", "r2o": "Les cinq flags acceptés", "r3t": "Accès bloqué", "r3o": "Cinq étapes et flags terminés", "r4t": "Compte de service compromis", "r4o": "Neuf étapes et quatre flags terminés", "r5t": "Détection à la source", "r5o": "Détection de Kerberoasting conçue et testée, puis utilisée pour trier l'activité réelle d'un camarade", "n_t": "Conception d'un réseau d'entreprise segmenté", "n_p": "Un projet réseau CCNA pour une équipe de cinq personnes, en réponse à une RFQ. La conception repose sur une topologie en étoile à cœur réseau réduit (collapsed core) : un commutateur cœur de couche 3 assure le routage inter-VLAN et l'application des politiques, avec un pare-feu périmétrique et des services centralisés. J'ai réalisé les tests réseau de bout en bout et la documentation technique, et l'équipe a présenté le résultat à ses pairs.", "n1": "Segmentation en VLAN et découpage en sous-réseaux pour les départements Production, IT Administration, Management, Support, Study et Server Room, plus un VLAN d'impression dédié.", "n2": "Contrôle du trafic par ACL et filtrage par pare-feu périmétrique.", "n3": "Services DHCP, DNS, HTTP et RADIUS centralisés, vérifiés avec ping et traceroute.", "n4": "Documentation du plan d'adressage IP, de la conception des VLAN, des règles ACL et des choix de conception, avec les configurations des équipements.", "sk_h": "Compétences", "sk_lede": "Regroupées selon ce que démontrent les projets ci-dessus.", "c1h": "Détection et réponse", "c1a": "Incidents et règles d'analyse Microsoft Sentinel", "c1b": "Détections KQL et Splunk SPL", "c1c": "Association MITRE ATT&CK, validée avec Caldera", "c1d": "Isolation d'appareils avec Defender for Endpoint", "c1e": "Kerberoasting et comptes de service compromis", "c2h": "Automatisation et ingénierie", "c2a": "Python, Flask, aiohttp, SQLite, Bash", "c2b": "API REST et OAuth via Entra ID", "c2c": "Docker, Git and GitHub", "c2d": "Tests automatisés avec pytest et CI", "c2e": "Journalisation d'audit et configuration sécurisée", "c3h": "Sécurité des hôtes et du réseau", "c3a": "Surveillance de l'intégrité des fichiers et télémétrie auditd", "c3b": "Tableaux de bord Elastic et Kibana", "c3c": "Segmentation VLAN, ACL, pare-feu, VPN", "c3d": "Administration Linux et laboratoires VirtualBox", "c4h": "En pratique", "c4a": "Travail en Blue Team sur un projet bancaire Red vs. Blue", "c4b": "Moindre privilège et conception avec validation humaine", "c4c": "Validation des entrées et défense contre l'injection", "c4d": "Documentation technique et présentations", "ct_h": "Contact", "ct_p": "Ouvert aux postes d'analyste SOC junior, d'ingénieur détection et d'automatisation de la sécurité. Basé à Bruxelles, courant en ourdou, néerlandais, anglais et français.", "ct_l1": "Téléphone : <a href=\"tel:+32465800692\">+32 465 800 692</a>", "ct_l2": "E-mail : <a href=\"mailto:mustafasyed82@gmail.com\">mustafasyed82@gmail.com</a>"}};
+  var lang='en';
+  function apply(l){
+    var d=DICT[l]; lang=l;
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-i18n]').forEach(function(e){var v=d[e.dataset.i18n]; if(v!==undefined)e.textContent=v});
+    document.querySelectorAll('[data-i18n-html]').forEach(function(e){var v=d[e.dataset.i18nHtml]; if(v!==undefined)e.innerHTML=v});
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  var start=saved||((navigator.language||'en').slice(0,2));
+  if(DICT[start]&&start!=='en'){apply(start)}
+
+  var ids=['soc','bob','hids','sentinel','network'];
   var menu=document.getElementById('menu'),back=document.getElementById('back');
   var projs=document.querySelectorAll('[data-proj]');
   function show(id){
@@ -336,12 +344,9 @@ nav .cta:hover{color:var(--bg);opacity:.9}
     projs.forEach(function(p){p.hidden=!(open&&p.dataset.proj===id)});
     document.getElementById('projects').scrollIntoView();
   }
-  function route(){show(location.hash.slice(1))}
-  document.querySelectorAll('[data-pick]').forEach(function(b){
-    b.addEventListener('click',function(){location.hash=b.dataset.pick});
-  });
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.pick})});
   back.addEventListener('click',function(){location.hash='projects'});
-  window.addEventListener('hashchange',route);
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   var h=location.hash.slice(1);
   if(ids.indexOf(h)>-1){show(h)}
 })();
