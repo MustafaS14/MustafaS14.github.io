@@ -160,6 +160,9 @@ h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}
  section,.card,article{break-inside:avoid}
  .tablewrap{overflow:visible}
 }
+:target{scroll-margin-top:64px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:50}.skip:focus{left:8px}
 .now{color:var(--muted);font-size:15px;margin:-12px 0 22px}
 .cp{font:600 12px var(--font-body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 9px;margin-left:6px;cursor:pointer}
@@ -524,7 +527,7 @@ ul.bg p{margin:2px 0 0;color:var(--muted);font-size:15px}
   }
   document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.pick})});
   back.addEventListener('click',function(){location.hash='projects'});
-  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(ids.indexOf(k)>-1||k==='projects'){show(k)}});
   var h=location.hash.slice(1);
   if(ids.indexOf(h)>-1){show(h)}
 
